@@ -1,6 +1,9 @@
 // Contenu éditable du site (issu de la brochure KA-I CONGO 2026).
 // Modifier ici pour mettre à jour les listes sans toucher au HTML.
 
+// Préfixe des URL ("/" en local, "/ka-i/" sur GitHub Pages) — défini par Vite.
+const base = import.meta.env.BASE_URL;
+
 export const domaines = [
   { titre: 'Instrumentation', icone: 'speed', items: ['Instruments de mesure et de contrôle', 'Capteurs', 'Manomètres', 'Accessoires et composants', 'Raccords'] },
   { titre: 'Mécanique', icone: 'settings', items: ['Roulements', 'Éléments de machines', 'Mesure de dimensionnement', 'Pièces mécaniques', 'Composants'] },
@@ -19,7 +22,7 @@ export const fracIron = [
   'Union Seal', 'Repair Kit Swivel', 'Union', 'Union Blanking Cap',
 ];
 
-const dir = '/images/realisations/';
+const dir = `${base}images/realisations/`;
 export const galerie = [
   { src: `${dir}reservoir-frac-vue-laterale.jpg`, titre: 'Réservoir Frac sur patins' },
   { src: `${dir}reservoir-frac-escalier.jpg`, titre: 'Réservoir Frac — accès et collecteur' },
@@ -39,11 +42,11 @@ export const galerie = [
 
 // Logos « Ils nous font confiance » (extraits de la brochure).
 export const clients = [
-  { nom: 'Trident Energy', logo: '/images/clients/trident-energy.png' },
-  { nom: 'Baker Hughes', logo: '/images/clients/baker-hughes.png' },
-  { nom: 'KEP — Kouilou Exploration et Production', logo: '/images/clients/kep.png' },
-  { nom: 'GNCAC', logo: '/images/clients/gncac.png' },
-  { nom: 'AGL — Africa Global Logistics', logo: '/images/clients/agl.png' },
-  { nom: 'Eni', logo: '/images/clients/eni.png' },
-  { nom: 'Congo Terminal Pointe-Noire', logo: '/images/clients/congo-terminal.png' },
+  { nom: 'Trident Energy', logo: `${base}images/clients/trident-energy.png` },
+  { nom: 'Baker Hughes', logo: `${base}images/clients/baker-hughes.png` },
+  { nom: 'KEP — Kouilou Exploration et Production', logo: `${base}images/clients/kep.png` },
+  { nom: 'GNCAC', logo: `${base}images/clients/gncac.png` },
+  { nom: 'AGL — Africa Global Logistics', logo: `${base}images/clients/agl.png` },
+  { nom: 'Eni', logo: `${base}images/clients/eni.png` },
+  { nom: 'Congo Terminal Pointe-Noire', logo: `${base}images/clients/congo-terminal.png` },
 ];

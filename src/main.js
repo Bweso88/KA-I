@@ -166,7 +166,7 @@ form.addEventListener('submit', async (e) => {
   const button = $('button[type="submit"]', form);
   button.disabled = true;
   try {
-    const res = await fetch('/contact.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    const res = await fetch(`${import.meta.env.BASE_URL}contact.php`, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     const json = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
     if (!json) throw new Error('PHP indisponible');
     setStatus(json.message, json.ok);
