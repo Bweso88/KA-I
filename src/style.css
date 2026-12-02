@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* hauteur du header sticky */
+  }
+  body {
+    @apply bg-surface text-ink font-body antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-headline text-primary text-balance;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  .container-site { @apply max-w-7xl mx-auto px-4 sm:px-6; }
+  .section { @apply py-12 lg:py-16; }
+  .section-title { @apply text-headline-lg-mobile lg:text-headline-lg; }
+  .section-lead { @apply text-body-md text-ink-variant max-w-2xl text-pretty; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-headline text-label-lg whitespace-nowrap
+           transition-colors duration-state ease-out;
+  }
+  .btn-accent { @apply btn bg-accent text-accent-on hover:bg-[#ffc94f]; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-container; }
+  .btn-outline { @apply btn bg-surface-lowest text-primary border border-outline-variant hover:bg-surface-low; }
+
+  .card { @apply rounded-md bg-surface-lowest border border-outline-variant; }
+
+  .nav-link {
+    @apply font-headline text-label-lg text-ink-variant hover:text-primary pb-1 border-b-2 border-transparent
+           transition-colors duration-state;
+  }
+  .nav-link.is-active { @apply text-primary border-accent; }
+
+  .field { @apply w-full rounded-sm border border-outline-variant bg-surface-lowest px-3 py-2.5 text-body-md
+                  focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20; }
+  .field-label { @apply block mb-1.5 font-headline text-label-md text-primary; }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  box-sizing: content-box;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-size: 1.25em;
+}
+
+/* Lightbox galerie */
+dialog.lightbox::backdrop { background: rgb(4 11 63 / 0.85); }
+dialog.lightbox[open] { animation: lb-in 220ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

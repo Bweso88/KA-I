@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KA-I CONGO — Solutions industrielles, services maritimes &amp; gestion de ressources</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FEBB30',
+        'accent-dark': '#7D5800',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'light-primary': '#040B3F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B2254',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7D5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEBB30',
+        'light-on-secondary-container': '#271900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#161B29',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D5D9ED',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E3E7FC',
+        'light-surface-container-highest': '#DDE2F6',
+        'light-on-surface': '#161B29',
+        'light-on-surface-variant': '#46464F',
+        'light-outline': '#767680',
+        'light-outline-variant': '#C7C5D0',
+        'dark-primary': '#BCC2FF',
+        'dark-on-primary': '#252C5E',
+        'dark-primary-container': '#1B2254',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FEBB30',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#D89B00',
+        'dark-on-secondary-container': '#271900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0E1321',
+        'dark-on-background': '#DDE2F6',
+        'dark-surface': '#0E1321',
+        'dark-surface-dim': '#0E1321',
+        'dark-surface-bright': '#343948',
+        'dark-surface-container-lowest': '#080E1B',
+        'dark-surface-container-low': '#161B29',
+        'dark-surface-container': '#1A1F2E',
+        'dark-surface-container-high': '#242A38',
+        'dark-surface-container-highest': '#2F3444',
+        'dark-on-surface': '#DDE2F6',
+        'dark-on-surface-variant': '#C7C5D0',
+        'dark-outline': '#90909A',
+        'dark-outline-variant': '#46464F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-sm">Pointe-Noire · Immeuble Easy Business Center</span>
+          </span>
+          <a href="mailto:contact@ka-icongo.com" class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-primary hover:text-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-sm">contact@ka-icongo.com</span>
+          </a>
+        </div>
+        <a href="tel:+242056966757" class="inline-flex items-center gap-2 font-mono text-mono-md text-light-on-primary tabular-nums hover:text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">call</span>
+          <span data-design-text-token="mono-md">(+242) 05 696 6757</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-6">
+        <!-- Brand Mark -->
+        <a href="#accueil" class="inline-flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded bg-light-primary flex items-center justify-center">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M8 17C8 12.5817 11.5817 9 16 9C20.4183 9 24 12.5817 24 17H20C20 14.7909 18.2091 13 16 13C13.7909 13 12 14.7909 12 17H8Z" fill="#FEBB30"></path>
+              <rect x="14.5" y="4" width="3" height="4" rx="0.5" fill="#FEBB30"></rect>
+              <rect x="21.5" y="6.2" width="3" height="4" rx="0.5" transform="rotate(35 21.5 6.2)" fill="#FEBB30"></rect>
+              <rect x="7.5" y="7.9" width="3" height="4" rx="0.5" transform="rotate(-35 7.5 7.9)" fill="#FEBB30"></rect>
+              <path d="M7 21H25V24.5C25 25.3284 24.3284 26 23.5 26H8.5C7.67157 26 7 25.3284 7 24.5V21Z" fill="#FFFFFF"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tracking-tight leading-none">KA-I CONGO</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Solutions Industrielles &amp; Maritimes</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-8">
+          <a href="#accueil" class="font-label text-label-lg text-light-primary border-b-2 border-accent pb-1">
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="#domaines" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Domaines d&#39;activités</span>
+          </a>
+          <a href="#prestations" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Location &amp; Matériel</span>
+          </a>
+          <a href="#galerie" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Galerie</span>
+          </a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Primary Action -->
+        <!-- COMPONENT: button-secondary -->
+        <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-secondary-container text-light-on-secondary-container font-label hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">request_quote</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Demander un devis</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="accueil" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6 items-start">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Partenaire Industriel · Pointe-Noire</span>
+            </span>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-primary text-balance">
+              Votre partenaire stratégique en solutions industrielles &amp; maritimes
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Fourniture d&#39;équipements spécialisés, location de matériel pétrolier et gazier, assistance technique et maintenance navale pour garantir la continuité de vos opérations.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#domaines" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Explorer nos domaines</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <!-- COMPONENT: button-tertiary -->
+              <a href="#prestations" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Location de matériels</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQfhA3lfYtMlqH2Rw6S1XcH3jOUT8xzbNhAJcieqbCdy4Ik4qTz_MQ5uaSOuihQEIcZNwMlgaODDt3HKjR9hzYFxznWfCc0zfLTJu5rLUQPKhOCLoNvvGouUXGQZEYXwGDgVN_K0N8YRrNB3u7hGmH2L_CqZfiw7b4s8aaQnd8d5gZC0hYvdxd--hMWsI-Mo0RV0Zzf6PdTedBDLfuhT_lZEbMrRT7Q7Yh5RnE1fAD1yabC2uOrqCgYcD626p9" alt="Terminal maritime et logistique offshore de Pointe-Noire" class="w-full h-64 lg:h-96 object-cover">
+              <div class="px-6 py-4 bg-light-primary text-light-on-primary grid grid-cols-3 gap-4">
+                <div class="flex flex-col">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent tabular-nums">8</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Domaines</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent">DNV</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Certifié</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent">24/7</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Offshore</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Bar (Clients from Brochure) -->
+      <section aria-label="Ils nous font confiance" class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ils nous font confiance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Acteurs pétroliers, maritimes et logistiques</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 items-center">
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">TRIDENT ENERGY</span>
+            </div>
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">Baker Hughes</span>
+            </div>
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">KEP</span>
+            </div>
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">GNCAC</span>
+            </div>
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">AGL Logistics</span>
+            </div>
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">eni</span>
+            </div>
+            <div class="px-3 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary">CONGO TERMINAL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Qui Sommes-Nous & Engagement -->
+      <section class="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+              Qui sommes-nous ?
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Réactivité, qualité internationale et maîtrise logistique globale au service de vos opérations les plus exigeantes.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">precision_manufacturing</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Référence régionale</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Fourniture d&#39;équipements spécialisés, assistance technique, maintenance navale et gestion environnementale.
+              </p>
+            </div>
+            <div class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">public</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Réseau international</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Approvisionnement fluide et sécurisé aux quatre coins du monde grâce à une parfaite connaissance du tissu industriel local.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Domaines d'Activités -->
+      <section id="domaines" class="bg-light-surface-container-low border-y border-light-outline-variant py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+                Domaines d&#39;activités
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Huit pôles d&#39;approvisionnement couvrant l&#39;ensemble des besoins industriels, pétroliers, électriques et maritimes.
+              </p>
+            </div>
+            <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Demander une référence</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- 1. Instrumentation -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Instrumentation</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">speed</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Mesure et contrôle</li>
+                <li>Capteurs &amp; manomètres</li>
+                <li>Raccords &amp; composants</li>
+              </ul>
+            </article>
+
+            <!-- 2. Mécanique -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Mécanique</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">settings</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Roulements &amp; machines</li>
+                <li>Mesure de dimensionnement</li>
+                <li>Pièces mécaniques</li>
+              </ul>
+            </article>
+
+            <!-- 3. Électricité -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Électricité</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">bolt</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Câbles &amp; connecteurs</li>
+                <li>Transformateurs &amp; relais</li>
+                <li>Matériel certifié ATEX</li>
+              </ul>
+            </article>
+
+            <!-- 4. QHSE -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">QHSE</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">verified_user</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Équipements EPI</li>
+                <li>Sécurité &amp; environnement</li>
+                <li>Harnais de sécurité</li>
+              </ul>
+            </article>
+
+            <!-- 5. Outillage -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Outillage</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">build</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Pièces détachées</li>
+                <li>Outillage industriel</li>
+                <li>Maintenance &amp; réparation</li>
+              </ul>
+            </article>
+
+            <!-- 6. Robinetterie -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Robinetterie</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">valve</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Tuyaux, valves &amp; flexibles</li>
+                <li>Clapets non-retour</li>
+                <li>Pompes centrifuges</li>
+              </ul>
+            </article>
+
+            <!-- 7. Métaux -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Métaux</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">view_in_ar</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Poutrelles HEB &amp; IPE</li>
+                <li>Cornières &amp; tubes</li>
+                <li>Tôles industrielles</li>
+              </ul>
+            </article>
+
+            <!-- 8. Marine -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Marine</h3>
+                <span class="material-symbols-outlined text-light-secondary p-2 rounded bg-light-surface-container-low" aria-hidden="true">directions_boat</span>
+              </header>
+              <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <li>Cordages, chaînes &amp; amarrage</li>
+                <li>Matériel de plongée</li>
+                <li>Navigation &amp; radio</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nos Prestations & Location Highlight -->
+      <section id="prestations" class="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFdcY3PTuZRxym4EuM7lBBTtdjraASbrxPWZflbOTe8sTDHlKSfoJpXlL9u65oqwWVRjLHFMnOjZ2W5jxZsIk_fnwM91eFp6hrHw8fILxsdkB0KXXBXWTQBrjJmEgotUecKyqxlcJnDjhFuKLgvlvYTxAw6qIFnppSdEpJJCAuDV4i5KhjcNAbZvipld7WbTKCeeD-5PX-xjxDHkDl_rdjZ6e6GEZ4nSGVpoaBgWXDIbN5eMR5r7HU9qoM0-A" alt="Réservoirs de fracturation et tuyauterie haute pression" class="w-full h-72 object-cover">
+              <div class="p-6 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Réservoirs Frac 20 ft &amp; 40 ft</span>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">DNV</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Capacités de 35 m³ à 67 m³ avec revêtement époxy anticorrosion, pompes haute pression (1 200 HP+) et tuyauterie Frac Treating Iron.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+                Nos prestations de service
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Des solutions opérationnelles clé en main pour vos chantiers onshore, offshore et BTP.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div class="p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary text-balance">Location de matériels industriels</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Réservoirs de stockage chimique, conteneurs Frac sur patins, pompes Wilden à membrane et raccords haute pression.
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">propane_tank</span>
+              </div>
+
+              <div class="p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary text-balance">Mise à disposition du personnel</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Capital humain qualifié et immédiatement opérationnel : personnel administratif et équipes techniques On / Offshore.
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">engineering</span>
+              </div>
+
+              <div class="p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary text-balance">Travaux de génie civil</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Génie civil en bâtiment, travaux d&#39;étanchéité industrielle et réalisations de second œuvre.
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">foundation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galerie -->
+      <section id="galerie" class="bg-light-surface-container-low border-t border-light-outline-variant py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+                Galerie opérationnelle
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Aperçu de nos équipements pétroliers, interventions maritimes et réalisations de génie civil.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pointe-Noire · On &amp; Offshore</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article class="h-full flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsfFIHcE6VmJfKeI0IVeIZpxEGXvOaWNJnOljwq7A1qt-pDo91M7XQgYXXrxXYkxtebgBa97x2ELlcD-37h_zfj1VdV2JCFWBonycTQmA_Wzc7oV3HeMbnIoAN9XLlvQJ5gtZ8YGxVtprDYexiMHobJqFKgd21VScjXi7-GGefVBAIZshqWDStg1hwcWX9Tmlgeubl4vafsRYRbBS9QArVkVU8TtFFv2JxmxpvKpdst5Qxmg8CQMfk2CSG_q0uilqs" alt="Navire de ravitaillement offshore et chaînes d&#39;amarrage" class="w-full h-48 object-cover">
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Services Maritimes</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Amarrage, bouées de défense et logistique portuaire.</p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFdcY3PTuZRxym4EuM7lBBTtdjraASbrxPWZflbOTe8sTDHlKSfoJpXlL9u65oqwWVRjLHFMnOjZ2W5jxZsIk_fnwM91eFp6hrHw8fILxsdkB0KXXBXWTQBrjJmEgotUecKyqxlcJnDjhFuKLgvlvYTxAw6qIFnppSdEpJJCAuDV4i5KhjcNAbZvipld7WbTKCeeD-5PX-xjxDHkDl_rdjZ6e6GEZ4nSGVpoaBgWXDIbN5eMR5r7HU9qoM0-A" alt="Réservoirs de fracturation sur patins" class="w-full h-48 object-cover">
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Réservoirs Frac</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stockage chimique 20–40 ft et pompage 1 200 HP+.</p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoAFss5zC-gSE33ToYul2OSPs03QvXAKAAul91pHx5sKWg-RxSHRK1Whwh0QFZMEDVpZ5ItOoPQBdHzi4r4Lq-1_C7z0_9xGz5G5ntZM6b_RBHGjEcIJBrNRWG_Y_e-4l7z2Uk84Mrf-j4htuC1TSWnbFPfnGRaPgOO6Gtz_eX-NVWef9mmPvgIEJNaG4EwOaQSaNGhlSTUjwtRCKt7RLeyEFHq3QZQGArGAuraMXLhmJm2Di59TeSS-zpp3vW2vNxld5LF2JdYA" alt="Vannes haute pression et manomètres industriels" class="w-full h-48 object-cover">
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Robinetterie &amp; Contrôle</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Valves, manomètres et raccords haute pression.</p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_COCb1O5j9p2-LmtMDNYavjutgNaTSKIfC1-GBGEdpfxSYe7IhX_a4LHjAFg5vLc5i5mJTO1H5rxBpJr3Fpwt8xX-dH_y0zDr87XGHtpHjkNewUbLAdSRWf5YqtZA75RqPu8hhrpsR87iM9fIyheI2MiphWJQC1L2DsTIQf0yK81bz6EV_uIQtTCoiS1Z2P8V25uZ5z8VdiF_qznC1xZc_4Y4MhZkpP7pV20u5zvqXg0wNc9lOXqApzyQja5ZFAjPISU" alt="Charpente métallique HEB IPE et génie civil" class="w-full h-48 object-cover">
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Génie Civil &amp; Métaux</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Structures HEB/IPE, bâtiment et étanchéité.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact CTA & Footer -->
+    <footer id="contact" class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-light-primary-container">
+        <div class="lg:col-span-8 flex flex-col gap-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">
+            Un besoin d&#39;approvisionnement ou de location à Pointe-Noire ?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">
+            Nos équipes techniques répondent sous 24 heures pour chiffrer vos besoins industriels et maritimes.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <!-- COMPONENT: button-secondary -->
+          <a href="mailto:contact@ka-icongo.com" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-secondary-container text-light-on-secondary-container font-label hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Contacter KA-I CONGO</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-accent">KA-I CONGO</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">
+            Rue de MBOUNDA entre Hôtel du Port et SERVTEC · Immeuble EASY BUSINESS CENTER 2è étage Centre-ville, Pointe-Noire
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary tabular-nums">(+242) 05 696 6757</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-accent">www.ka-icongo.com</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

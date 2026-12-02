@@ -1,0 +1,38 @@
+// Contenu éditable du site (issu de la brochure KA-I CONGO 2026).
+// Modifier ici pour mettre à jour les listes sans toucher au HTML.
+
+export const domaines = [
+  { titre: 'Instrumentation', icone: 'speed', items: ['Instruments de mesure et de contrôle', 'Capteurs', 'Manomètres', 'Accessoires et composants', 'Raccords'] },
+  { titre: 'Mécanique', icone: 'settings', items: ['Roulements', 'Éléments de machines', 'Mesure de dimensionnement', 'Pièces mécaniques', 'Composants'] },
+  { titre: 'Électricité', icone: 'bolt', items: ['Câbles industriels', 'Connecteurs', 'Composants électriques', 'Transformateurs', 'Relais', 'Disjoncteurs', 'Matériel ATEX'] },
+  { titre: 'QHSE', icone: 'health_and_safety', items: ['EPI', 'Sécurité et environnement', 'Harnais'] },
+  { titre: 'Outillage', icone: 'build', items: ['Pièces détachées', 'Outillage industriel', 'Outils de maintenance et réparation'] },
+  { titre: 'Robinetterie', icone: 'valve', items: ['Tuyaux', 'Raccords', 'Valves', 'Clapets non-retour', 'Flexibles', 'Pompes centrifuges', 'Pompes hydrauliques'] },
+  { titre: 'Métaux', icone: 'view_in_ar', items: ['HEB', 'IPE', 'Cornières', 'Tubes', 'Tôles'] },
+  { titre: 'Marine', icone: 'directions_boat', items: ['Cordage', 'Chaînes', 'Bouées de défense', 'Ancrage et amarrage', 'Matériel de plongée', 'Moteurs hors-bord', 'Accessoires de navigation', 'Radio communication'] },
+];
+
+export const fracIron = [
+  'Pup Joint', 'Chiksan Swivel Joint', 'Tee', 'Laterals',
+  'Union Seal Rings', 'Choke Assembly', 'Restraint System', 'Whip Check Safety',
+  'Elbow', 'Union Adapter', 'Check Valve Flapper', 'Bull Plug Assy',
+  'Union Seal', 'Repair Kit Swivel', 'Union', 'Union Blanking Cap',
+];
+
+const dir = '/images/realisations/';
+export const galerie = [
+  { src: `${dir}reservoir-frac-vue-laterale.jpg`, titre: 'Réservoir Frac sur patins' },
+  { src: `${dir}reservoir-frac-escalier.jpg`, titre: 'Réservoir Frac — accès et collecteur' },
+  { src: `${dir}reservoirs-frac-allee.jpg`, titre: 'Réservoirs Frac et jauge de niveau' },
+  { src: `${dir}reservoir-frac-manifold.jpg`, titre: 'Collecteur et vannes papillon' },
+  { src: `${dir}boucles-chiksan.jpg`, titre: 'Boucles Chiksan' },
+  { src: `${dir}chiksan-swivel.jpg`, titre: 'Chiksan Swivel Joint' },
+  { src: `${dir}coudes-haute-pression.jpg`, titre: 'Coudes haute pression' },
+  { src: `${dir}tes-haute-pression.jpg`, titre: 'Tés haute pression' },
+  { src: `${dir}laterals-y.jpg`, titre: 'Laterals (raccords en Y)' },
+  { src: `${dir}vanne-a-volant.jpg`, titre: 'Vanne à volant' },
+  { src: `${dir}frac-iron-caisse.jpg`, titre: 'Composants Frac Iron emballés' },
+  { src: `${dir}adaptateurs-union.jpg`, titre: 'Adaptateurs bride / union' },
+  { src: `${dir}adaptateurs-brides.jpg`, titre: 'Brides et raccords union' },
+  { src: `${dir}caisse-brides.jpg`, titre: 'Livraison de brides en caisse' },
+];
