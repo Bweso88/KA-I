@@ -32,6 +32,10 @@
     "logo": "https://www.ka-icongo.com/images/logo-ka-i-congo.jpg",
     "email": "contact@ka-icongo.com",
     "telephone": "+242 06 985 15 80",
+    "contactPoint": [
+      { "@type": "ContactPoint", "telephone": "+242 06 985 15 80", "contactType": "customer service" },
+      { "@type": "ContactPoint", "telephone": "+242 05 696 67 57", "contactType": "customer service" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rue de Mbounda, entre Hôtel du Port et SERVTEC, Immeuble Easy Business Center, 2e étage",
@@ -57,10 +61,12 @@
           contact@ka-icongo.com
         </a>
       </div>
-      <a href="tel:+242069851580" class="inline-flex items-center gap-2 font-mono text-mono-md tabular-nums hover:text-accent transition-colors duration-state">
+      <span class="inline-flex items-center gap-2 font-mono text-mono-md tabular-nums">
         <span class="material-symbols-outlined text-accent" aria-hidden="true">call</span>
-        (+242) 06 985 15 80
-      </a>
+        <a href="tel:+242069851580" class="hover:text-accent transition-colors duration-state">(+242) 06 985 15 80</a>
+        <span class="text-white/50" aria-hidden="true">·</span>
+        <a href="tel:+242056966757" class="hover:text-accent transition-colors duration-state">(+242) 05 696 67 57</a>
+      </span>
     </div>
   </div>
 
@@ -375,7 +381,10 @@
             </li>
             <li class="flex gap-3">
               <span class="material-symbols-outlined text-accent-dark" aria-hidden="true">call</span>
-              <a href="tel:+242069851580" class="font-mono text-mono-md tabular-nums text-primary hover:text-accent-dark">(+242) 06 985 15 80</a>
+              <span class="flex flex-col gap-1">
+                <a href="tel:+242069851580" class="font-mono text-mono-md tabular-nums text-primary hover:text-accent-dark">(+242) 06 985 15 80</a>
+                <a href="tel:+242056966757" class="font-mono text-mono-md tabular-nums text-primary hover:text-accent-dark">(+242) 05 696 67 57</a>
+              </span>
             </li>
           </ul>
           <a href="https://wa.me/242069851580" target="_blank" rel="noopener noreferrer" class="btn bg-[#1f8a4c] text-white hover:bg-[#187040] self-start">
@@ -450,6 +459,7 @@
       <div class="flex flex-col gap-2 text-body-sm">
         <a href="mailto:contact@ka-icongo.com" class="hover:text-accent">contact@ka-icongo.com</a>
         <a href="tel:+242069851580" class="font-mono text-mono-md tabular-nums hover:text-accent">(+242) 06 985 15 80</a>
+        <a href="tel:+242056966757" class="font-mono text-mono-md tabular-nums hover:text-accent">(+242) 05 696 67 57</a>
         <span class="text-surface-highest">Immeuble Easy Business Center, 2<sup>e</sup> étage — Pointe-Noire</span>
       </div>
     </div>
