@@ -3,6 +3,9 @@
 Site one-page de KA-I CONGO (Pointe-Noire) : solutions industrielles, services maritimes & gestion de ressources.
 Design repris de la maquette **Stitch** (voir `design/stitch/`).
 
+**Version de démonstration en ligne : https://bweso88.github.io/KA-I/**
+(mise à jour automatiquement à chaque push via `.github/workflows/deploy-pages.yml`)
+
 ## Stack
 
 | Outil | Rôle | Équivalent côté PHP |
