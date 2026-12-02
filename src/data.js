@@ -36,3 +36,14 @@ export const galerie = [
   { src: `${dir}adaptateurs-brides.jpg`, titre: 'Brides et raccords union' },
   { src: `${dir}caisse-brides.jpg`, titre: 'Livraison de brides en caisse' },
 ];
+
+// Logos « Ils nous font confiance » (extraits de la brochure).
+export const clients = [
+  { nom: 'Trident Energy', logo: '/images/clients/trident-energy.png' },
+  { nom: 'Baker Hughes', logo: '/images/clients/baker-hughes.png' },
+  { nom: 'KEP — Kouilou Exploration et Production', logo: '/images/clients/kep.png' },
+  { nom: 'GNCAC', logo: '/images/clients/gncac.png' },
+  { nom: 'AGL — Africa Global Logistics', logo: '/images/clients/agl.png' },
+  { nom: 'Eni', logo: '/images/clients/eni.png' },
+  { nom: 'Congo Terminal Pointe-Noire', logo: '/images/clients/congo-terminal.png' },
+];

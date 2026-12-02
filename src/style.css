@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px; /* hauteur du header sticky */
+    scroll-padding-top: 80px; /* hauteur du header fixe */
   }
   body {
     @apply bg-surface text-ink font-body antialiased;
@@ -14,34 +14,62 @@
     @apply font-headline text-primary text-balance;
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-primary;
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
+  ::selection { @apply bg-accent text-accent-on; }
 }
 
 @layer components {
-  .container-site { @apply max-w-7xl mx-auto px-4 sm:px-6; }
-  .section { @apply py-12 lg:py-16; }
-  .section-title { @apply text-headline-lg-mobile lg:text-headline-lg; }
-  .section-lead { @apply text-body-md text-ink-variant max-w-2xl text-pretty; }
+  .container-site { @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8; }
+  .section { @apply py-16 lg:py-24; }
+  .section-title { @apply text-headline-lg; }
+  .section-lead { @apply text-body-lg text-ink-variant max-w-2xl text-pretty; }
+
+  /* Sur-titre : trait doré + libellé */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-headline text-label-md uppercase tracking-[0.14em] text-accent-dark;
+  }
+  .eyebrow::before { content: ''; @apply block w-8 h-0.5 rounded-full bg-accent; }
+  .eyebrow-light { @apply eyebrow text-accent; }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-headline text-label-lg whitespace-nowrap
-           transition-colors duration-state ease-out;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-headline text-label-lg whitespace-nowrap
+           transition-all duration-enter ease-enter;
   }
-  .btn-accent { @apply btn bg-accent text-accent-on hover:bg-[#ffc94f]; }
-  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-container; }
-  .btn-outline { @apply btn bg-surface-lowest text-primary border border-outline-variant hover:bg-surface-low; }
+  .btn .material-symbols-outlined { @apply transition-transform duration-enter ease-enter; }
+  .btn:hover .material-symbols-outlined.move { @apply translate-x-1; }
+  .btn-accent { @apply btn bg-accent text-accent-on hover:bg-accent-light hover:shadow-glow; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-light hover:shadow-lift; }
+  .btn-ghost { @apply btn text-white ring-1 ring-inset ring-white/30 hover:bg-white/10; }
+  .btn-outline { @apply btn bg-surface-lowest text-primary ring-1 ring-inset ring-outline-variant hover:ring-primary; }
 
-  .card { @apply rounded-md bg-surface-lowest border border-outline-variant; }
+  .card { @apply rounded-lg bg-surface-lowest ring-1 ring-outline-variant/60 shadow-soft; }
+  .card-hover { @apply transition-all duration-enter ease-enter hover:-translate-y-1 hover:shadow-lift hover:ring-accent/60; }
 
+  .icon-tile {
+    @apply inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary text-accent shrink-0;
+  }
+
+  /* Header : transparent sur le hero, opaque après défilement */
+  .site-header { @apply fixed inset-x-0 top-0 z-40 transition-all duration-enter ease-enter text-white; }
+  .site-header.is-scrolled { @apply bg-white/95 backdrop-blur-md text-primary shadow-soft; }
+  .site-header .brand-sub { @apply text-white/70; }
+  .site-header.is-scrolled .brand-sub { @apply text-ink-variant; }
+  .site-header .brand-title { @apply text-white; }
+  .site-header.is-scrolled .brand-title { @apply text-primary; }
   .nav-link {
-    @apply font-headline text-label-lg text-ink-variant hover:text-primary pb-1 border-b-2 border-transparent
-           transition-colors duration-state;
+    @apply relative font-headline text-label-lg opacity-80 hover:opacity-100 py-2 transition-opacity duration-state;
   }
-  .nav-link.is-active { @apply text-primary border-accent; }
+  .nav-link::after {
+    content: ''; @apply absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-accent scale-x-0 origin-left transition-transform duration-enter ease-enter;
+  }
+  .nav-link:hover::after, .nav-link.is-active::after { @apply scale-x-100; }
+  .nav-link.is-active { @apply opacity-100; }
+  .menu-btn { @apply inline-flex items-center justify-center w-11 h-11 rounded-full ring-1 ring-inset ring-white/30; }
+  .site-header.is-scrolled .menu-btn { @apply ring-outline-variant; }
 
-  .field { @apply w-full rounded-sm border border-outline-variant bg-surface-lowest px-3 py-2.5 text-body-md
-                  focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20; }
+  .field { @apply w-full rounded-md border-0 ring-1 ring-inset ring-outline-variant bg-surface-low px-4 py-3 text-body-md
+                  transition-shadow duration-state focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none; }
   .field-label { @apply block mb-1.5 font-headline text-label-md text-primary; }
 }
 
@@ -57,12 +85,45 @@
   font-size: 1.25em;
 }
 
+/* Fond technique : grille fine */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgb(4 11 63 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(4 11 63 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Bandeau de logos défilant (fondu sur les bords) */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Apparition au défilement (active seulement si le JS est chargé) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1), transform 700ms cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
 /* Lightbox galerie */
-dialog.lightbox::backdrop { background: rgb(4 11 63 / 0.85); }
+dialog.lightbox::backdrop { background: rgb(4 11 63 / 0.9); backdrop-filter: blur(4px); }
 dialog.lightbox[open] { animation: lb-in 220ms cubic-bezier(0.2, 0, 0, 1); }
 @keyframes lb-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .marquee-track { flex-wrap: wrap; justify-content: center; width: 100% !important; }
+  .marquee-track [aria-hidden="true"] { display: none; }
 }
