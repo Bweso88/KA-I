@@ -1,5 +1,5 @@
 # Publie automatiquement le site sur GitHub Pages à chaque push.
-# Adresse : https://bweso88.github.io/ka-i/
+# Adresse : https://bweso88.github.io/KA-I/
 # Prérequis (une seule fois) : Settings > Pages > Source = "GitHub Actions".
 name: Déployer sur GitHub Pages
 
@@ -29,7 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          BASE_PATH: /ka-i/   # le site est servi dans le sous-dossier /ka-i/
+          BASE_PATH: ./      # chemins relatifs : fonctionne quel que soit le sous-dossier (/ka-i/ ou /KA-I/)
           PREVIEW: '1'        # version de démonstration : non indexée par Google
       - uses: actions/upload-pages-artifact@v3
         with:
