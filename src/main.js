@@ -7,13 +7,17 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 /* ---------- Rendu des listes (contenu dans src/data.js) ---------- */
 
 // Logos clients : la liste est dupliquée pour que le défilement boucle sans saut.
-const logoItem = (c, hidden = false) => `
-  <li class="shrink-0" ${hidden ? 'aria-hidden="true"' : ''}>
-    <div class="h-20 w-44 rounded-lg bg-surface-lowest ring-1 ring-surface-container flex items-center justify-center px-5
-                grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-enter">
-      <img src="${c.logo}" alt="${hidden ? '' : esc(c.nom)}" loading="lazy" class="max-h-12 max-w-full object-contain">
-    </div>
-  </li>`;
+const logoItem = (c, hidden = false) => {
+  const contenu = c.logo
+    ? `<img src="${c.logo}" alt="${hidden ? '' : esc(c.nom)}" loading="lazy" class="max-h-12 max-w-full object-contain">`
+    : `<span class="font-headline text-label-lg text-primary text-center leading-tight">${esc(c.nom)}</span>`;
+  const classes = `h-20 w-44 rounded-lg bg-surface-lowest ring-1 ring-surface-container flex items-center justify-center px-5
+                   grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-enter`;
+  const tuile = c.lien
+    ? `<a href="${c.lien}" target="_blank" rel="noopener noreferrer" class="${classes}" ${hidden ? 'tabindex="-1"' : `aria-label="${esc(c.nom)} (nouvel onglet)"`}>${contenu}</a>`
+    : `<div class="${classes}">${contenu}</div>`;
+  return `<li class="shrink-0" ${hidden ? 'aria-hidden="true"' : ''}>${tuile}</li>`;
+};
 $('#clients-track').innerHTML =
   clients.map((c) => logoItem(c)).join('') + clients.map((c) => logoItem(c, true)).join('');
 

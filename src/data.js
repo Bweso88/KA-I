@@ -43,7 +43,7 @@ export const galerie = [
   { src: `${dir}caisse-brides.jpg`, titre: 'Livraison de brides en caisse' },
 ];
 
-// Logos « Ils nous font confiance » (extraits de la brochure).
+// Logos « Ils nous font confiance ». `logo` = fichier image (sinon le nom s'affiche), `lien` = site web (optionnel).
 export const clients = [
   { nom: 'Trident Energy', logo: `${base}images/clients/trident-energy.png` },
   { nom: 'Baker Hughes', logo: `${base}images/clients/baker-hughes.png` },
@@ -52,4 +52,6 @@ export const clients = [
   { nom: 'AGL — Africa Global Logistics', logo: `${base}images/clients/agl.png` },
   { nom: 'Eni', logo: `${base}images/clients/eni.png` },
   { nom: 'Congo Terminal Pointe-Noire', logo: `${base}images/clients/congo-terminal.png` },
+  // Pas encore de fichier logo : le nom s'affiche en texte. Ajouter `logo:` quand le fichier officiel sera fourni.
+  { nom: 'Newpark Fluids Systems', lien: 'https://www.newpark.com/' },
 ];
