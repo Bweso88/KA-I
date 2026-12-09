@@ -31,8 +31,18 @@ npm run serve:php  # build + serveur PHP intégré sur http://localhost:8000 (te
 
 > Avec `npm run dev`, le PHP ne tourne pas : le formulaire bascule alors sur un e-mail pré-rempli (mailto).
 
-Mise en ligne : envoyer le contenu de `dist/` (FTP ou SSH) sur un hébergement **PHP 8+**
-(mutualisé type OVH, o2switch, Hostinger…). `contact.php` y est copié automatiquement par Vite.
+Mise en ligne (IONOS ou tout hébergement PHP 8+) :
+
+1. `npm run build` → génère le dossier `dist/`.
+2. Envoyer **le contenu de `dist/`** (pas le dossier du projet, ni `index.html` à la racine du projet)
+   par FTP/SFTP dans le dossier web de l'hébergement, de sorte que `index.html`, `assets/`, `images/`
+   et `contact.php` soient au même niveau.
+
+> ⚠️ Le `index.html` à la racine du projet est la **source** : il pointe vers `src/` et ne fonctionne
+> qu'avec Vite. Le navigateur ne sait pas lire `src/style.css` (directives Tailwind) ni `src/main.js`.
+> Seul `dist/index.html` est à mettre en ligne.
+
+Les chemins sont relatifs : le site marche aussi bien à la racine du domaine que dans un sous-dossier.
 
 ## Structure
 
