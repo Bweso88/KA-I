@@ -41,7 +41,7 @@ $('#frac-iron-list').innerHTML = fracIron.map((p, i) => `
 
 // Mosaïque : certaines photos prennent 2 colonnes et/ou 2 lignes.
 // Disposition calculée pour remplir la grille sans trou en 4 colonnes (ordinateur) et en 2 colonnes (mobile).
-const spans = { 0: 'col-span-2 row-span-2', 1: 'col-span-2', 4: 'col-span-2 row-span-2', 5: 'row-span-2', 8: 'col-span-2', 12: 'col-span-2' };
+const spans = { 0: 'col-span-2 row-span-2', 2: 'row-span-2', 5: 'col-span-2 row-span-2', 6: 'row-span-2', 8: 'row-span-2', 11: 'row-span-2', 13: 'row-span-2' };
 $('#gallery').innerHTML = galerie.map((g, i) => `
   <li class="${spans[i] || ''}" data-reveal style="--delay:${(i % 4) * 60}ms">
     <button type="button" data-index="${i}" class="group relative block w-full h-full overflow-hidden rounded-lg text-left">
