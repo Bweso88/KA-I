@@ -52,6 +52,5 @@ export const clients = [
   { nom: 'AGL — Africa Global Logistics', logo: `${base}images/clients/agl.png` },
   { nom: 'Eni', logo: `${base}images/clients/eni.png` },
   { nom: 'Congo Terminal Pointe-Noire', logo: `${base}images/clients/congo-terminal.png` },
-  // Pas encore de fichier logo : le nom s'affiche en texte. Ajouter `logo:` quand le fichier officiel sera fourni.
-  { nom: 'Newpark Fluids Systems', lien: 'https://www.newpark.com/' },
+  { nom: 'Newpark Fluids Systems', logo: `${base}images/clients/newpark.png`, lien: 'https://www.newpark.com/' },
 ];
