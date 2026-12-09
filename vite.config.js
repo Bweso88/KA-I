@@ -1,11 +1,16 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
+import i18n from './vite-plugin-i18n.js';
 
 // Par défaut : chemins relatifs ("./"), le site fonctionne où qu'il soit déposé (racine ou sous-dossier).
 // BASE_PATH permet de forcer un préfixe absolu si besoin.
 // PREVIEW=1 ajoute une balise "noindex" pour que Google n'indexe pas la version de démonstration.
+const base = process.env.BASE_PATH || './';
+
 export default defineConfig({
-  base: process.env.BASE_PATH || './', // chemins relatifs : marche à la racine du domaine comme dans un sous-dossier
+  base,
   plugins: [
+    i18n({ base }), // génère / (français) et /en/ (anglais) à partir de src/page.html
     {
       name: 'preview-noindex',
       transformIndexHtml(html) {
@@ -15,4 +20,12 @@ export default defineConfig({
       },
     },
   ],
+  build: {
+    rollupOptions: {
+      input: {
+        fr: resolve(__dirname, 'index.html'),
+        en: resolve(__dirname, 'en/index.html'),
+      },
+    },
+  },
 });

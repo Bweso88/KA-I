@@ -35,20 +35,41 @@ Mise en ligne (IONOS ou tout hébergement PHP 8+) :
 
 1. `npm run build` → génère le dossier `dist/`.
 2. Envoyer **le contenu de `dist/`** (pas le dossier du projet, ni `index.html` à la racine du projet)
-   par FTP/SFTP dans le dossier web de l'hébergement, de sorte que `index.html`, `assets/`, `images/`
+   par FTP/SFTP dans le dossier web de l'hébergement, de sorte que `index.html`, `en/`, `assets/`, `images/`
    et `contact.php` soient au même niveau.
 
-> ⚠️ Le `index.html` à la racine du projet est la **source** : il pointe vers `src/` et ne fonctionne
-> qu'avec Vite. Le navigateur ne sait pas lire `src/style.css` (directives Tailwind) ni `src/main.js`.
-> Seul `dist/index.html` est à mettre en ligne.
+> ⚠️ Les `index.html` et `en/index.html` du projet ne sont que des **points d'entrée** pour Vite.
+> Seul le contenu de `dist/` est à mettre en ligne.
 
 Les chemins sont relatifs : le site marche aussi bien à la racine du domaine que dans un sous-dossier.
+
+## Deux langues : français (`/`) et anglais (`/en/`)
+
+Même principe que les fichiers de langue de Laravel (`lang/fr`, `lang/en`) et `{{ __('cle') }}` dans Blade :
+
+| Fichier | Rôle | Équivalent Laravel |
+|---|---|---|
+| `src/page.html` | gabarit de la page, avec des clés `{{ hero.title }}` | vue Blade |
+| `src/i18n/fr.js` | textes français | `lang/fr/*.php` |
+| `src/i18n/en.js` | textes anglais | `lang/en/*.php` |
+| `vite-plugin-i18n.js` | remplace les clés au build et produit `dist/index.html` + `dist/en/index.html` | `__()` |
+
+- **Modifier un texte** : dans `src/i18n/fr.js` et/ou `src/i18n/en.js` (pas dans le HTML).
+- **Ajouter un texte** : mettre `{{ section.cle }}` dans `src/page.html` et la clé dans **les deux** fichiers de langue.
+  Si une clé manque dans une langue, `npm run build` s'arrête et donne son nom.
+- Les listes (domaines, galerie) ont leurs deux langues côte à côte dans `src/data.js` (`{ fr: …, en: … }`).
+- Le bouton **FR / EN** du menu passe d'une page à l'autre. Le formulaire envoie la langue à `contact.php`,
+  qui répond dans la langue du visiteur ; l'e-mail reçu reste en français (avec la ligne « Langue »).
+- Les pages sont générées à l'avance (pas de PHP nécessaire pour l'affichage) et déclarées à Google via `hreflang`.
 
 ## Structure
 
 ```
-index.html              page unique (sections : accueil, clients, domaines, prestations, partenaire, galerie, contact)
-src/data.js             contenus éditables : domaines, Frac Treating Iron, galerie, logos clients
+src/page.html           gabarit de la page (sections : accueil, clients, domaines, prestations, partenaire, galerie, contact)
+src/i18n/fr.js, en.js   textes du site en français et en anglais
+index.html, en/index.html  points d'entrée Vite (ne pas modifier, la page est générée depuis src/page.html)
+vite-plugin-i18n.js     génération des deux pages au build
+src/data.js             contenus éditables (FR + EN) : domaines, Frac Treating Iron, galerie, logos clients
 src/main.js             rendu des listes, header, menu mobile, animations, lightbox, formulaire
 public/contact.php      traitement du formulaire (PHP)
 src/style.css           Tailwind + composants (.btn-accent, .card, .field…)
@@ -63,5 +84,5 @@ design/stitch/          export Stitch d'origine (référence)
   limite d'un envoi / 30 s par visiteur, protection contre l'injection d'en-têtes. Envoi via `mail()` vers
   `contact@ka-icongo.com`. Créer l'adresse `no-reply@ka-icongo.com` chez l'hébergeur (expéditeur), ou passer à
   PHPMailer + SMTP si les e-mails arrivent en spam.
-- **Partenaire** : le lien pointe vers la vitrine officielle Made-in-China de Xi'an Hondin Energy Technology
-  (aucun site propre trouvé). À remplacer dans `index.html` si un autre lien est fourni.
+- **Partenaire** : le lien pointe vers le site de Xi'an Hondin Energy Technology, https://www.hondinchina.com/
+  (dans `src/page.html`).

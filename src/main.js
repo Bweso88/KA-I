@@ -1,4 +1,12 @@
-import { domaines, fracIron, galerie, clients } from './data.js';
+import { domaines, fracIron, galerie as photos, clients } from './data.js';
+import fr from './i18n/fr.js';
+import en from './i18n/en.js';
+
+// Langue de la page (<html lang="fr|en">, écrite au build) et textes correspondants.
+const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const t = { fr, en }[lang];
+const siteRoot = document.documentElement.dataset.root || './';
+const galerie = photos.map((g) => ({ src: g.src, titre: g.titre[lang] }));
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -14,7 +22,7 @@ const logoItem = (c, hidden = false) => {
   const classes = `h-20 w-44 rounded-lg bg-surface-lowest ring-1 ring-surface-container flex items-center justify-center px-5
                    grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-enter`;
   const tuile = c.lien
-    ? `<a href="${c.lien}" target="_blank" rel="noopener noreferrer" class="${classes}" ${hidden ? 'tabindex="-1"' : `aria-label="${esc(c.nom)} (nouvel onglet)"`}>${contenu}</a>`
+    ? `<a href="${c.lien}" target="_blank" rel="noopener noreferrer" class="${classes}" ${hidden ? 'tabindex="-1"' : `aria-label="${esc(c.nom)} ${t.ui.new_tab}"`}>${contenu}</a>`
     : `<div class="${classes}">${contenu}</div>`;
   return `<li class="shrink-0" ${hidden ? 'aria-hidden="true"' : ''}>${tuile}</li>`;
 };
@@ -31,9 +39,9 @@ $('#domaines-grid').innerHTML = domaines.map((d, i) => `
       </span>
       <span class="font-mono text-mono-md text-outline-variant">${String(i + 1).padStart(2, '0')}</span>
     </div>
-    <h3 class="text-headline-sm">${esc(d.titre)}</h3>
+    <h3 class="text-headline-sm">${esc(d.titre[lang])}</h3>
     <ul class="flex flex-wrap gap-1.5" role="list">
-      ${d.items.map((it) => `<li class="px-2.5 py-1 rounded-full bg-surface-low text-body-sm text-ink-variant">${esc(it)}</li>`).join('')}
+      ${d.items[lang].map((it) => `<li class="px-2.5 py-1 rounded-full bg-surface-low text-body-sm text-ink-variant">${esc(it)}</li>`).join('')}
     </ul>
   </article>`).join('');
 
@@ -73,7 +81,7 @@ const setMenu = (open) => {
   mobileNav.classList.toggle('hidden', !open);
   header.classList.toggle('is-scrolled', open || window.scrollY > 24);
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  toggle.setAttribute('aria-label', open ? t.ui.menu_close : t.ui.menu_open);
   $('.material-symbols-outlined', toggle).textContent = open ? 'close' : 'menu';
 };
 toggle.addEventListener('click', () => setMenu(mobileNav.classList.contains('hidden')));
@@ -153,24 +161,29 @@ const setStatus = (msg, ok) => {
   status.className = `sm:col-span-2 text-body-sm rounded-md px-4 py-3 ${ok ? 'bg-success/10 text-success' : 'bg-[#BA1A1A]/10 text-[#BA1A1A]'}`;
 };
 const mailtoFallback = (d) => {
-  const subject = `[Site web] ${d.objet} — ${d.societe || d.nom}`;
-  const body = [`Nom : ${d.nom}`, `Société : ${d.societe || '-'}`, `E-mail : ${d.email}`, `Téléphone : ${d.telephone || '-'}`, '', d.message].join('\n');
+  const objet = $('#f-objet').selectedOptions[0]?.text || d.objet;
+  const sep = lang === 'fr' ? ' : ' : ': ';
+  const subject = `${t.mailto.subject} ${objet} — ${d.societe || d.nom}`;
+  const body = [
+    `${t.mailto.name}${sep}${d.nom}`, `${t.mailto.company}${sep}${d.societe || '-'}`,
+    `${t.contact.email}${sep}${d.email}`, `${t.contact.phone}${sep}${d.telephone || '-'}`, '', d.message,
+  ].join('\n');
   window.location.href = `mailto:contact@ka-icongo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  setStatus('Votre messagerie va s’ouvrir avec la demande pré-remplie : il ne reste qu’à l’envoyer.', true);
+  setStatus(t.ui.mailto_opened, true);
 };
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!form.checkValidity()) {
     form.reportValidity();
-    setStatus('Merci de compléter les champs obligatoires (*).', false);
+    setStatus(t.ui.form_incomplete, false);
     return;
   }
   const data = new FormData(form);
   const button = $('button[type="submit"]', form);
   button.disabled = true;
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}contact.php`, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    const res = await fetch(`${siteRoot}contact.php`, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     const json = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
     if (!json) throw new Error('PHP indisponible');
     setStatus(json.message, json.ok);

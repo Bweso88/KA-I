@@ -4,7 +4,7 @@
  * @type {import('tailwindcss').Config}
  */
 export default {
-  content: ['./index.html', './src/**/*.js'],
+  content: ['./src/**/*.{html,js}', './vite-plugin-i18n.js'],
   theme: {
     extend: {
       colors: {

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-root="{{ root }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ meta.title }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  <meta name="theme-color" content="#040B3F">
+  <link rel="canonical" href="{{ meta.url }}">
+  <link rel="alternate" hreflang="fr" href="https://www.ka-icongo.com/">
+  <link rel="alternate" hreflang="en" href="https://www.ka-icongo.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.ka-icongo.com/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ meta.locale }}">
+  <meta property="og:title" content="{{ meta.og_title }}">
+  <meta property="og:description" content="{{ meta.og_description }}">
+  <meta property="og:image" content="https://www.ka-icongo.com/images/logo-ka-i-congo.jpg">
+  <meta property="og:url" content="{{ meta.url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Alata&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "KA-I CONGO",
+    "url": "https://www.ka-icongo.com/",
+    "logo": "https://www.ka-icongo.com/images/logo-ka-i-congo.jpg",
+    "email": "contact@ka-icongo.com",
+    "telephone": "+242 06 985 15 80",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Zone industrielle, avenue Clinique Mère et Enfant, rue Matsoula n° 19",
+      "addressLocality": "Pointe-Noire",
+      "addressCountry": "CG"
+    }
+  }
+  </script>
+</head>
+<body>
+  <script>document.documentElement.classList.add('js');</script>
+  <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-accent">{{ a11y.skip }}</a>
+
+  <!-- Header fixe : transparent sur le hero, blanc au défilement -->
+  <header id="site-header" class="site-header">
+    <div class="container-site h-20 flex items-center justify-between gap-4">
+      <a href="#accueil" class="inline-flex items-center gap-3 shrink-0" aria-label="{{ a11y.home }}">
+        <img src="/images/logo-ka-i-congo.jpg" alt="" width="48" height="48" class="w-11 h-11 rounded-md ring-1 ring-white/20">
+        <span class="flex flex-col">
+          <span class="brand-title font-headline text-headline-sm leading-none tracking-tight">KA-I CONGO</span>
+          <span class="brand-sub hidden sm:block font-headline text-label-sm mt-0.5">{{ brand.tagline }}</span>
+        </span>
+      </a>
+
+      <nav aria-label="{{ a11y.main_nav }}" class="hidden lg:flex items-center gap-8">
+        <a href="#a-propos" class="nav-link">{{ nav.about }}</a>
+        <a href="#domaines" class="nav-link">{{ nav.domains_short }}</a>
+        <a href="#prestations" class="nav-link">{{ nav.services }}</a>
+        <a href="#partenaire" class="nav-link">{{ nav.partner }}</a>
+        <a href="#galerie" class="nav-link">{{ nav.gallery }}</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="{{ alt.href }}" hreflang="{{ alt.lang }}" class="lang-switch hidden sm:inline-flex" aria-label="{{ lang_switch.label }}">
+          <span class="{{ class.fr }}">FR</span><span class="opacity-40" aria-hidden="true">/</span><span class="{{ class.en }}">EN</span>
+        </a>
+        <a href="#contact" class="btn-accent !px-5 !py-3">
+          <span class="hidden sm:inline">{{ cta.quote }}</span><span class="sm:hidden">{{ cta.quote_short }}</span>
+          <span class="material-symbols-outlined move" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="menu-toggle" type="button" class="menu-btn lg:hidden"
+                aria-label="{{ a11y.menu_open }}" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" aria-label="{{ a11y.mobile_nav }}" class="lg:hidden hidden bg-white text-primary shadow-lift">
+      <div class="container-site py-3 flex flex-col">
+        <a href="#a-propos" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.about }}</a>
+        <a href="#domaines" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.domains }}</a>
+        <a href="#prestations" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.services }}</a>
+        <a href="#partenaire" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.partner }}</a>
+        <a href="#galerie" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.gallery }}</a>
+        <a href="#contact" class="py-3.5 font-headline text-headline-sm">Contact</a>
+        <div class="py-4 flex flex-col gap-1 font-mono text-mono-md">
+          <a href="tel:+242069851580">(+242) 06 985 15 80</a>
+        </div>
+        <div class="pb-4">
+          <a href="{{ alt.href }}" hreflang="{{ alt.lang }}" class="lang-switch lang-switch-light" aria-label="{{ lang_switch.label }}">
+            <span class="{{ class.fr }}">FR</span><span class="opacity-40" aria-hidden="true">/</span><span class="{{ class.en }}">EN</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ============ HERO ============ -->
+    <section id="accueil" class="relative isolate overflow-hidden bg-primary text-white">
+      <img src="/images/realisations/reservoir-frac-escalier.jpg" alt="" fetchpriority="high"
+           class="absolute inset-0 -z-20 w-full h-full object-cover opacity-60">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/90 to-primary/40" aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-transparent to-primary/60" aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10 bg-grid" aria-hidden="true"></div>
+      <!-- Engrenage décoratif, rappel du logo -->
+      <svg class="absolute -right-24 -top-24 -z-10 w-[520px] h-[520px] text-accent/10 hidden md:block" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true">
+        <circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="18"/>
+        <g stroke-width="5" stroke-linecap="square">
+          <path d="M50 12v8M50 80v8M12 50h8M80 50h8M23 23l5.6 5.6M71.4 71.4L77 77M23 77l5.6-5.6M71.4 28.6L77 23"/>
+        </g>
+      </svg>
+
+      <div class="container-site min-h-[100svh] pt-32 pb-12 flex flex-col justify-center gap-12">
+        <div class="max-w-3xl flex flex-col gap-7 items-start">
+          <span data-reveal class="inline-flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full bg-white/10 ring-1 ring-inset ring-white/20 backdrop-blur font-headline text-label-md">
+            <span class="relative flex w-2.5 h-2.5" aria-hidden="true">
+              <span class="absolute inline-flex w-full h-full rounded-full bg-accent opacity-75 motion-safe:animate-ping"></span>
+              <span class="relative inline-flex w-2.5 h-2.5 rounded-full bg-accent"></span>
+            </span>
+            {{ hero.location }}
+          </span>
+          <h1 data-reveal style="--delay:80ms" class="text-hero !text-white">
+            {{ hero.title }}
+          </h1>
+          <p data-reveal style="--delay:160ms" class="text-body-lg text-white/80 max-w-xl text-pretty">
+            {{ hero.lead }}
+          </p>
+          <div data-reveal style="--delay:240ms" class="flex flex-wrap items-center gap-3">
+            <a href="#contact" class="btn-accent">
+              {{ cta.quote }}
+              <span class="material-symbols-outlined move" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#domaines" class="btn-ghost">{{ hero.cta_domains }}</a>
+          </div>
+        </div>
+
+        <dl data-reveal style="--delay:320ms" class="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-lg overflow-hidden bg-white/10 ring-1 ring-white/15 backdrop-blur-md max-w-4xl">
+          <div class="bg-primary/40 p-5">
+            <dt class="text-body-sm text-white/70">{{ nav.domains }}</dt>
+            <dd class="font-headline text-[34px] leading-tight font-bold text-accent tabular-nums" data-count="8">8</dd>
+          </div>
+          <div class="bg-primary/40 p-5">
+            <dt class="text-body-sm text-white/70">{{ hero.stat_iron }}</dt>
+            <dd class="font-headline text-[34px] leading-tight font-bold text-accent tabular-nums" data-count="16">16</dd>
+          </div>
+          <div class="bg-primary/40 p-5">
+            <dt class="text-body-sm text-white/70">{{ hero.stat_tank }}</dt>
+            <dd class="font-headline text-[34px] leading-tight font-bold text-accent tabular-nums"><span data-count="67">67</span> m³</dd>
+          </div>
+          <div class="bg-primary/40 p-5">
+            <dt class="text-body-sm text-white/70">{{ hero.stat_ops }}</dt>
+            <dd class="font-headline text-[34px] leading-tight font-bold text-accent">On / Off</dd>
+          </div>
+        </dl>
+
+        <a href="#clients" class="hidden md:inline-flex items-center gap-2 self-start font-headline text-label-md text-white/60 hover:text-white" aria-label="{{ a11y.scroll }}">
+          <span class="material-symbols-outlined motion-safe:animate-scroll-hint" aria-hidden="true">south</span>
+          {{ hero.scroll }}
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CLIENTS (défilant) ============ -->
+    <section id="clients" aria-labelledby="clients-title" class="py-12 bg-surface-lowest border-b border-surface-container">
+      <div class="container-site flex flex-col gap-8">
+        <h2 id="clients-title" class="text-center font-headline text-label-md uppercase tracking-[0.14em] !text-ink-variant">{{ clients.title }}</h2>
+      </div>
+      <div class="marquee marquee-mask overflow-hidden">
+        <ul id="clients-track" class="marquee-track flex w-max gap-4 animate-marquee" role="list">
+          <!-- Rendu par src/main.js (liste dupliquée pour une boucle continue) -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS ============ -->
+    <section id="a-propos" class="section overflow-hidden">
+      <div class="container-site grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+        <!-- Collage photo -->
+        <div data-reveal class="relative order-2 lg:order-1 pb-16 sm:pb-20">
+          <div class="absolute -inset-6 bg-grid-dark rounded-2xl -z-10" aria-hidden="true"></div>
+          <img src="/images/realisations/reservoirs-frac-allee.jpg" alt="{{ about.img1_alt }}" loading="lazy"
+               class="w-4/5 aspect-[4/5] object-cover rounded-xl shadow-lift">
+          <img src="/images/realisations/boucles-chiksan.jpg" alt="{{ about.img2_alt }}" loading="lazy"
+               class="absolute right-0 bottom-0 w-3/5 aspect-[4/3] object-cover rounded-xl ring-8 ring-surface shadow-lift">
+          <div class="absolute left-4 bottom-6 sm:left-6 inline-flex items-center gap-3 rounded-lg bg-primary text-white px-4 py-3 shadow-lift">
+            <span class="material-symbols-outlined text-accent text-[28px]" aria-hidden="true">public</span>
+            <span class="font-headline text-label-md leading-tight">{{ about.badge }}</span>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2 flex flex-col gap-6">
+          <span data-reveal class="eyebrow">{{ about.eyebrow }}</span>
+          <h2 data-reveal class="section-title">{{ about.title }}</h2>
+          <p data-reveal class="text-body-lg text-ink-variant text-pretty">
+            {{ about.lead }}
+          </p>
+          <ul class="grid gap-4" role="list">
+            <li data-reveal class="flex gap-4">
+              <span class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">bolt</span></span>
+              <div>
+                <h3 class="text-headline-sm">{{ about.f1_title }}</h3>
+                <p class="text-body-md text-ink-variant">{{ about.f1_text }}</p>
+              </div>
+            </li>
+            <li data-reveal class="flex gap-4">
+              <span class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span></span>
+              <div>
+                <h3 class="text-headline-sm">{{ about.f2_title }}</h3>
+                <p class="text-body-md text-ink-variant">{{ about.f2_text }}</p>
+              </div>
+            </li>
+            <li data-reveal class="flex gap-4">
+              <span class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span></span>
+              <div>
+                <h3 class="text-headline-sm">{{ about.f3_title }}</h3>
+                <p class="text-body-md text-ink-variant">{{ about.f3_text }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOMAINES ============ -->
+    <section id="domaines" class="section bg-surface-low relative">
+      <div class="container-site flex flex-col gap-12">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="flex flex-col gap-4 max-w-2xl">
+            <span data-reveal class="eyebrow">{{ nav.domains }}</span>
+            <h2 data-reveal class="section-title">{{ domains.title }}</h2>
+          </div>
+          <a data-reveal href="#contact" class="btn-outline">
+            {{ domains.cta }}
+            <span class="material-symbols-outlined move" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div id="domaines-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendu par src/main.js à partir de src/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRESTATIONS ============ -->
+    <section id="prestations" class="section">
+      <div class="container-site flex flex-col gap-12">
+        <div class="flex flex-col gap-4 max-w-2xl">
+          <span data-reveal class="eyebrow">{{ services.eyebrow }}</span>
+          <h2 data-reveal class="section-title">{{ services.title }}</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Location : carte vedette -->
+          <article data-reveal class="lg:col-span-2 lg:row-span-2 relative isolate overflow-hidden rounded-xl bg-primary text-white p-7 sm:p-10 flex flex-col justify-end min-h-[460px]">
+            <img src="/images/realisations/coudes-haute-pression.jpg" alt="" loading="lazy" class="absolute inset-0 -z-20 w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/85 to-primary/20" aria-hidden="true"></div>
+            <span class="font-mono text-mono-md text-accent mb-3">01</span>
+            <h3 class="text-headline-md !text-white">{{ services.s1_title }}</h3>
+            <p class="mt-3 text-body-md text-white/80 max-w-xl">{{ services.s1_text }}</p>
+            <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-body-sm" role="list">
+              <li class="flex gap-2"><span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>{{ services.s1_item1 }}</li>
+              <li class="flex gap-2"><span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>{{ services.s1_item2 }}</li>
+              <li class="flex gap-2"><span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>{{ services.s1_item3 }}</li>
+              <li class="flex gap-2"><span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>{{ services.s1_item4 }}</li>
+              <li class="flex gap-2"><span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>{{ services.s1_item5 }}</li>
+            </ul>
+          </article>
+
+          <article data-reveal style="--delay:80ms" class="card card-hover p-7 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">engineering</span></span>
+              <span class="font-mono text-mono-md text-outline">02</span>
+            </div>
+            <h3 class="text-headline-md mt-2">{{ services.s2_title }}</h3>
+            <p class="text-body-md text-ink-variant">{{ services.s2_text }}</p>
+          </article>
+
+          <article data-reveal style="--delay:160ms" class="card card-hover p-7 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">foundation</span></span>
+              <span class="font-mono text-mono-md text-outline">03</span>
+            </div>
+            <h3 class="text-headline-md mt-2">{{ services.s3_title }}</h3>
+            <p class="text-body-md text-ink-variant">{{ services.s3_text }}</p>
+          </article>
+        </div>
+
+        <!-- Fiche technique réservoirs -->
+        <div data-reveal class="card overflow-hidden grid grid-cols-1 lg:grid-cols-5">
+          <div class="lg:col-span-2 relative min-h-[260px]">
+            <img src="/images/realisations/reservoir-frac-vue-laterale.jpg" alt="{{ tanks.img_alt }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-accent text-accent-on font-headline text-label-sm">{{ tanks.badge }}</span>
+          </div>
+          <div class="lg:col-span-3 p-6 sm:p-8 flex flex-col gap-5">
+            <h3 class="text-headline-md">{{ tanks.title }}</h3>
+            <div class="overflow-x-auto -mx-2">
+              <table class="w-full text-left text-body-sm min-w-[420px]">
+                <caption class="sr-only">{{ tanks.caption }}</caption>
+                <thead class="font-headline text-label-sm uppercase tracking-wider text-ink-variant">
+                  <tr><th class="px-2 py-2">{{ tanks.col_model }}</th><th class="px-2 py-2">{{ tanks.col_capacity }}</th><th class="px-2 py-2">{{ tanks.col_weight }}</th></tr>
+                </thead>
+                <tbody class="font-mono text-[13px] tabular-nums">
+                  <tr class="odd:bg-surface-low"><td class="px-2 py-2.5 font-body rounded-l">{{ tanks.r1 }}</td><td class="px-2 py-2.5">34 m³</td><td class="px-2 py-2.5 rounded-r">&lt; 8 t</td></tr>
+                  <tr class="odd:bg-surface-low"><td class="px-2 py-2.5 font-body rounded-l">{{ tanks.r2 }}</td><td class="px-2 py-2.5">67 m³</td><td class="px-2 py-2.5 rounded-r">&lt; 15 t</td></tr>
+                  <tr class="odd:bg-surface-low"><td class="px-2 py-2.5 font-body rounded-l">{{ tanks.r3 }}</td><td class="px-2 py-2.5">{{ tanks.v3 }}</td><td class="px-2 py-2.5 rounded-r">&lt; 8 t</td></tr>
+                  <tr class="odd:bg-surface-low"><td class="px-2 py-2.5 font-body rounded-l">{{ tanks.r4 }}</td><td class="px-2 py-2.5">{{ tanks.v4 }}</td><td class="px-2 py-2.5 rounded-r">&lt; 15 t</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-body-sm text-ink-variant">{{ tanks.dimensions }}</p>
+            <p class="text-body-sm text-ink-variant rounded-md bg-surface-low p-4">
+              {{ tanks.mixer }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAC TREATING IRON ============ -->
+    <section id="frac-iron" class="section relative isolate overflow-hidden bg-primary text-white">
+      <div class="absolute inset-0 -z-10 bg-grid" aria-hidden="true"></div>
+      <div class="absolute -z-10 -left-40 top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+      <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <span data-reveal class="eyebrow-light">Frac Treating Iron</span>
+          <h2 data-reveal class="section-title !text-white">{{ iron.title }}</h2>
+          <p data-reveal class="text-body-lg text-white/75">{{ iron.lead }}</p>
+          <div data-reveal class="grid grid-cols-2 gap-3 pt-2">
+            <img src="/images/realisations/tes-haute-pression.jpg" alt="{{ iron.img1_alt }}" loading="lazy" class="rounded-lg aspect-square object-cover ring-1 ring-white/10">
+            <img src="/images/realisations/vanne-a-volant.jpg" alt="{{ iron.img2_alt }}" loading="lazy" class="rounded-lg aspect-square object-cover ring-1 ring-white/10 translate-y-6">
+          </div>
+        </div>
+        <ul id="frac-iron-list" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3" role="list">
+          <!-- Rendu par src/main.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PARTENAIRES ============ -->
+    <section id="partenaire" class="section">
+      <div class="container-site flex flex-col gap-12">
+        <div class="flex flex-col gap-4 max-w-2xl">
+          <span data-reveal class="eyebrow">{{ partner.eyebrow }}</span>
+          <h2 data-reveal class="section-title">{{ partner.title }}</h2>
+          <p data-reveal class="section-lead">{{ partner.lead }}</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+          <!-- Xi'an Hondin Energy -->
+          <article data-reveal class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-primary-container to-primary text-white p-8 sm:p-10 flex flex-col gap-5 items-start">
+            <div class="absolute inset-0 -z-10 bg-grid" aria-hidden="true"></div>
+            <img src="/images/realisations/reservoir-frac-manifold.jpg" alt="" loading="lazy"
+                 class="hidden lg:block absolute inset-y-0 right-0 -z-20 w-[40%] h-full object-cover">
+            <div class="hidden lg:block absolute inset-y-0 right-0 -z-10 w-[40%] bg-gradient-to-r from-primary to-primary/10" aria-hidden="true"></div>
+            <div class="flex w-full items-center justify-between gap-4">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-accent text-accent-on font-headline text-headline-md" aria-hidden="true">XH</span>
+              <span class="px-3 py-1 rounded-full bg-primary/70 backdrop-blur ring-1 ring-inset ring-white/20 font-headline text-label-sm">{{ partner.badge }}</span>
+            </div>
+            <h3 class="text-headline-md !text-white">X'IAN HONDIN ENERGY TECHNOLOGY CO., LTD</h3>
+            <p class="text-body-lg text-white/80 text-pretty max-w-3xl">
+              {{ partner.text }}
+            </p>
+            <a href="https://www.hondinchina.com/" target="_blank" rel="noopener noreferrer" class="btn-accent">
+              {{ partner.cta }}
+              <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIE ============ -->
+    <section id="galerie" class="section bg-surface-low">
+      <div class="container-site flex flex-col gap-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="flex flex-col gap-4 max-w-2xl">
+            <span data-reveal class="eyebrow">{{ nav.gallery }}</span>
+            <h2 data-reveal class="section-title">{{ gallery.title }}</h2>
+          </div>
+          <p data-reveal class="text-body-md text-ink-variant">{{ gallery.hint }}</p>
+        </div>
+        <ul id="gallery" class="grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] sm:auto-rows-[200px] md:auto-rows-[220px] grid-flow-dense gap-3 sm:gap-4" role="list">
+          <!-- Rendu par src/main.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <span data-reveal class="eyebrow">Contact</span>
+          <h2 data-reveal class="section-title">{{ contact.title }}</h2>
+          <p data-reveal class="section-lead">{{ contact.lead }}</p>
+
+          <ul data-reveal class="grid gap-3" role="list">
+            <li class="card p-4 flex gap-4 items-start">
+              <span class="icon-tile !w-11 !h-11"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
+              <div class="flex flex-col">
+                <span class="font-headline text-label-md text-ink-variant">{{ contact.phone }}</span>
+                <a href="tel:+242069851580" class="font-mono text-mono-md tabular-nums text-primary hover:text-accent-dark">(+242) 06 985 15 80</a>
+              </div>
+            </li>
+            <li class="card p-4 flex gap-4 items-start">
+              <span class="icon-tile !w-11 !h-11"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
+              <div class="flex flex-col">
+                <span class="font-headline text-label-md text-ink-variant">{{ contact.email }}</span>
+                <a href="mailto:contact@ka-icongo.com" class="text-body-md text-primary hover:text-accent-dark">contact@ka-icongo.com</a>
+              </div>
+            </li>
+            <li class="card p-4 flex gap-4 items-start">
+              <span class="icon-tile !w-11 !h-11"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
+              <div class="flex flex-col">
+                <span class="font-headline text-label-md text-ink-variant">{{ contact.address_label }}</span>
+                <span class="text-body-md">{{ contact.address }}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form id="contact-form" data-reveal class="lg:col-span-7 card !shadow-lift p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-5 self-start" novalidate>
+          <div class="sm:col-span-2">
+            <h3 class="text-headline-md">{{ form.title }}</h3>
+            <p class="text-body-sm text-ink-variant mt-1">{{ form.required }}</p>
+          </div>
+          <div>
+            <label for="f-nom" class="field-label">{{ form.name }}</label>
+            <input id="f-nom" name="nom" type="text" required autocomplete="name" class="field">
+          </div>
+          <div>
+            <label for="f-societe" class="field-label">{{ form.company }}</label>
+            <input id="f-societe" name="societe" type="text" autocomplete="organization" class="field">
+          </div>
+          <div>
+            <label for="f-email" class="field-label">{{ form.email }}</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" class="field">
+          </div>
+          <div>
+            <label for="f-tel" class="field-label">{{ contact.phone }}</label>
+            <input id="f-tel" name="telephone" type="tel" autocomplete="tel" class="field">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-objet" class="field-label">{{ form.subject }}</label>
+            <select id="f-objet" name="objet" required class="field">
+              <option value="">{{ form.choose }}</option>
+              <option value="devis">{{ form.opt_devis }}</option>
+              <option value="location">{{ form.opt_location }}</option>
+              <option value="fourniture">{{ form.opt_fourniture }}</option>
+              <option value="personnel">{{ form.opt_personnel }}</option>
+              <option value="genie-civil">{{ form.opt_genie_civil }}</option>
+              <option value="autre">{{ form.opt_autre }}</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-message" class="field-label">{{ form.message }}</label>
+            <textarea id="f-message" name="message" rows="5" required class="field" placeholder="{{ form.placeholder }}"></textarea>
+          </div>
+          <!-- Champ piège anti-spam : invisible pour les humains, rempli par les robots -->
+          <div class="hidden" aria-hidden="true">
+            <label for="f-site">{{ form.honeypot }}</label>
+            <input type="hidden" name="lang" value="{{ lang }}">
+            <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p id="form-status" class="sm:col-span-2 text-body-sm empty:hidden" role="status" aria-live="polite"></p>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn-primary">
+              {{ form.submit }}
+              <span class="material-symbols-outlined move" aria-hidden="true">send</span>
+            </button>
+            <span class="text-body-sm text-ink-variant">{{ form.reply }}</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative isolate overflow-hidden bg-primary text-white">
+    <div class="absolute inset-0 -z-10 bg-grid" aria-hidden="true"></div>
+    <div class="container-site py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <img src="/images/logo-ka-i-congo.jpg" alt="" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-md ring-1 ring-white/20">
+          <span class="font-headline text-headline-md">KA-I CONGO</span>
+        </div>
+        <p class="text-body-md text-white/70 max-w-sm">{{ footer.tagline }}</p>
+      </div>
+      <nav aria-label="{{ a11y.footer_nav }}" class="md:col-span-3 flex flex-col gap-2.5 text-body-md">
+        <span class="font-headline text-label-md uppercase tracking-[0.14em] text-accent mb-1">{{ footer.nav }}</span>
+        <a href="#domaines" class="text-white/75 hover:text-white">{{ nav.domains }}</a>
+        <a href="#prestations" class="text-white/75 hover:text-white">{{ nav.services }}</a>
+        <a href="#frac-iron" class="text-white/75 hover:text-white">Frac Treating Iron</a>
+        <a href="#partenaire" class="text-white/75 hover:text-white">{{ nav.partner }}</a>
+        <a href="#galerie" class="text-white/75 hover:text-white">{{ nav.gallery }}</a>
+      </nav>
+      <div class="md:col-span-4 flex flex-col gap-2.5 text-body-md">
+        <span class="font-headline text-label-md uppercase tracking-[0.14em] text-accent mb-1">Contact</span>
+        <a href="tel:+242069851580" class="font-mono text-mono-md tabular-nums text-white/85 hover:text-white">(+242) 06 985 15 80</a>
+        <a href="mailto:contact@ka-icongo.com" class="text-white/85 hover:text-white">contact@ka-icongo.com</a>
+        <span class="text-white/60 text-body-sm">{{ contact.address }}</span>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="container-site py-5 flex flex-wrap justify-between gap-2 text-body-sm text-white/60">
+        <span>{{ footer.copyright }}</span>
+        <span>www.ka-icongo.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant -->
+  <a href="https://wa.me/242069851580" target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#1f8a4c] text-white pl-3.5 pr-4 py-3 shadow-lift hover:bg-[#187040] hover:-translate-y-0.5 transition-all duration-enter"
+     aria-label="{{ a11y.whatsapp }}">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    <span class="hidden sm:inline font-headline text-label-lg">WhatsApp</span>
+  </a>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" class="lightbox bg-transparent p-0 max-w-[min(92vw,1200px)] max-h-[92vh]" aria-label="{{ a11y.lightbox }}">
+    <figure class="flex flex-col gap-3">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto mx-auto rounded-lg">
+      <figcaption id="lightbox-caption" class="text-center text-white font-headline text-label-lg"></figcaption>
+    </figure>
+    <div class="fixed top-4 right-4 flex gap-2">
+      <button type="button" data-lb="prev" class="w-11 h-11 rounded-full bg-white/90 text-primary" aria-label="{{ a11y.prev }}"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+      <button type="button" data-lb="next" class="w-11 h-11 rounded-full bg-white/90 text-primary" aria-label="{{ a11y.next }}"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+      <button type="button" data-lb="close" class="w-11 h-11 rounded-full bg-accent text-accent-on" aria-label="{{ a11y.close }}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -16,13 +16,40 @@ const DESTINATAIRE = 'contact@ka-icongo.com';
 const EXPEDITEUR   = 'no-reply@ka-icongo.com'; // adresse du domaine, sinon le mail risque le spam
 const DELAI_ENTRE_ENVOIS = 30;                 // secondes, anti-flood par session
 
+// Valeurs envoyées par le <select> (identiques en FR et EN) => libellé utilisé dans l'e-mail reçu.
 const OBJETS_AUTORISES = [
-    'Demande de devis',
-    'Location de matériel',
-    "Fourniture d'équipements",
-    'Mise à disposition de personnel',
-    'Travaux de génie civil',
-    'Autre demande',
+    'devis'       => 'Demande de devis',
+    'location'    => 'Location de matériel',
+    'fourniture'  => "Fourniture d'équipements",
+    'personnel'   => 'Mise à disposition de personnel',
+    'genie-civil' => 'Travaux de génie civil',
+    'autre'       => 'Autre demande',
+];
+
+// Réponses affichées au visiteur, dans la langue de la page (champ caché "lang").
+const TEXTES = [
+    'fr' => [
+        'methode'  => 'Méthode non autorisée.',
+        'merci'    => 'Merci, votre demande a bien été envoyée. Nous revenons vers vous rapidement.',
+        'patience' => 'Veuillez patienter quelques secondes avant un nouvel envoi.',
+        'verifier' => 'Merci de vérifier : ',
+        'nom'      => 'le nom',
+        'email'    => "l'e-mail",
+        'objet'    => "l'objet",
+        'message'  => 'le message (10 caractères minimum)',
+        'echec'    => "L'envoi a échoué. Écrivez-nous directement à %s ou appelez le (+242) 06 985 15 80.",
+    ],
+    'en' => [
+        'methode'  => 'Method not allowed.',
+        'merci'    => 'Thank you, your request has been sent. We will get back to you shortly.',
+        'patience' => 'Please wait a few seconds before sending again.',
+        'verifier' => 'Please check: ',
+        'nom'      => 'your name',
+        'email'    => 'your email',
+        'objet'    => 'the subject',
+        'message'  => 'the message (10 characters minimum)',
+        'echec'    => 'Sending failed. Please email us directly at %s or call +242 06 985 15 80.',
+    ],
 ];
 
 header('Content-Type: application/json; charset=utf-8');
@@ -36,6 +63,13 @@ function repondre(bool $ok, string $message, int $code = 200): never
 }
 
 /** Nettoie une valeur texte d'une ligne (supprime retours à la ligne => pas d'injection d'en-têtes). */
+/** Texte dans la langue du visiteur. */
+function t(string $cle): string
+{
+    $lang = ($_POST['lang'] ?? 'fr') === 'en' ? 'en' : 'fr';
+    return TEXTES[$lang][$cle];
+}
+
 function ligne(string $cle, int $max = 150): string
 {
     $v = trim((string) ($_POST[$cle] ?? ''));
@@ -44,17 +78,17 @@ function ligne(string $cle, int $max = 150): string
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    repondre(false, 'Méthode non autorisée.', 405);
+    repondre(false, t('methode'), 405);
 }
 
 // Robot : le champ piège est rempli => on fait semblant que tout va bien.
 if (!empty($_POST['site_web'])) {
-    repondre(true, 'Merci, votre demande a bien été envoyée.');
+    repondre(true, t('merci'));
 }
 
 session_start();
 if (isset($_SESSION['dernier_envoi']) && time() - $_SESSION['dernier_envoi'] < DELAI_ENTRE_ENVOIS) {
-    repondre(false, 'Veuillez patienter quelques secondes avant un nouvel envoi.', 429);
+    repondre(false, t('patience'), 429);
 }
 
 // ---------- Validation ----------
@@ -66,14 +100,17 @@ $objet     = ligne('objet', 60);
 $message   = mb_substr(trim((string) ($_POST['message'] ?? '')), 0, 5000);
 
 $erreurs = [];
-if ($nom === '')                                   $erreurs[] = 'le nom';
-if (!filter_var($email, FILTER_VALIDATE_EMAIL))    $erreurs[] = "l'e-mail";
-if (!in_array($objet, OBJETS_AUTORISES, true))     $erreurs[] = "l'objet";
-if (mb_strlen($message) < 10)                      $erreurs[] = 'le message (10 caractères minimum)';
+if ($nom === '')                                   $erreurs[] = t('nom');
+if (!filter_var($email, FILTER_VALIDATE_EMAIL))    $erreurs[] = t('email');
+if (!isset(OBJETS_AUTORISES[$objet]))              $erreurs[] = t('objet');
+if (mb_strlen($message) < 10)                      $erreurs[] = t('message');
 
 if ($erreurs) {
-    repondre(false, 'Merci de vérifier : ' . implode(', ', $erreurs) . '.', 422);
+    repondre(false, t('verifier') . implode(', ', $erreurs) . '.', 422);
 }
+
+$objet  = OBJETS_AUTORISES[$objet];                          // libellé lisible pour l'e-mail
+$langue = ($_POST['lang'] ?? 'fr') === 'en' ? 'anglais' : 'français';
 
 // ---------- Envoi ----------
 $date  = date('d/m/Y à H:i');
@@ -87,6 +124,7 @@ Société   : {$societe}
 E-mail    : {$email}
 Téléphone : {$telephone}
 Objet     : {$objet}
+Langue    : {$langue}
 
 Message :
 {$message}
@@ -110,8 +148,8 @@ function sendMail(string $sujet, string $corps, string $replyTo): bool
 
 if (!sendMail($sujet, $corps, $email)) {
     error_log('[contact.php] Échec de mail() pour ' . $email);
-    repondre(false, "L'envoi a échoué. Écrivez-nous directement à " . DESTINATAIRE . ' ou appelez le (+242) 06 985 15 80.', 500);
+    repondre(false, sprintf(t('echec'), DESTINATAIRE), 500);
 }
 
 $_SESSION['dernier_envoi'] = time();
-repondre(true, 'Merci, votre demande a bien été envoyée. Nous revenons vers vous rapidement.');
+repondre(true, t('merci'));
