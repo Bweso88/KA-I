@@ -72,7 +72,7 @@
         <a href="{{ alt.href }}" hreflang="{{ alt.lang }}" class="lang-switch hidden sm:inline-flex" aria-label="{{ lang_switch.label }}">
           <span class="{{ class.fr }}">FR</span><span class="opacity-40" aria-hidden="true">/</span><span class="{{ class.en }}">EN</span>
         </a>
-        <a href="#contact" class="btn-accent !px-5 !py-3">
+        <a href="#devis" class="btn-accent !px-5 !py-3">
           <span class="hidden sm:inline">{{ cta.quote }}</span><span class="sm:hidden">{{ cta.quote_short }}</span>
           <span class="material-symbols-outlined move" aria-hidden="true">arrow_forward</span>
         </a>
@@ -90,6 +90,7 @@
         <a href="#prestations" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.services }}</a>
         <a href="#partenaire" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.partner }}</a>
         <a href="#galerie" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.gallery }}</a>
+        <a href="#devis" class="py-3.5 font-headline text-headline-sm border-b border-surface-container">{{ nav.quote }}</a>
         <a href="#contact" class="py-3.5 font-headline text-headline-sm">Contact</a>
         <div class="py-4 flex flex-col gap-1 font-mono text-mono-md">
           <a href="tel:+242069851580">(+242) 06 985 15 80</a>
@@ -135,7 +136,7 @@
             {{ hero.lead }}
           </p>
           <div data-reveal style="--delay:240ms" class="flex flex-wrap items-center gap-3">
-            <a href="#contact" class="btn-accent">
+            <a href="#devis" class="btn-accent">
               {{ cta.quote }}
               <span class="material-symbols-outlined move" aria-hidden="true">arrow_forward</span>
             </a>
@@ -238,7 +239,7 @@
             <span data-reveal class="eyebrow">{{ nav.domains }}</span>
             <h2 data-reveal class="section-title">{{ domains.title }}</h2>
           </div>
-          <a data-reveal href="#contact" class="btn-outline">
+          <a data-reveal href="#devis" class="btn-outline">
             {{ domains.cta }}
             <span class="material-symbols-outlined move" aria-hidden="true">arrow_forward</span>
           </a>
@@ -394,7 +395,101 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ DEMANDE DE DEVIS (formulaire 1 → e-mail automatique) ============ -->
+    <section id="devis" class="section relative isolate overflow-hidden bg-primary text-white">
+      <div class="absolute inset-0 -z-10 bg-grid" aria-hidden="true"></div>
+      <div class="absolute -z-10 -right-40 top-1/3 w-[560px] h-[560px] rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+      <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <span data-reveal class="eyebrow-light">{{ quote.eyebrow }}</span>
+          <h2 data-reveal class="section-title !text-white">{{ quote.title }}</h2>
+          <p data-reveal class="text-body-lg text-white/75 text-pretty">{{ quote.lead }}</p>
+          <ol data-reveal class="grid gap-4 pt-2" role="list">
+            <li class="flex gap-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-accent text-accent-on font-headline text-label-lg">1</span>
+              <div><h3 class="text-headline-sm !text-white">{{ quote.step1_title }}</h3><p class="text-body-md text-white/70">{{ quote.step1_text }}</p></div>
+            </li>
+            <li class="flex gap-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-accent text-accent-on font-headline text-label-lg">2</span>
+              <div><h3 class="text-headline-sm !text-white">{{ quote.step2_title }}</h3><p class="text-body-md text-white/70">{{ quote.step2_text }}</p></div>
+            </li>
+            <li class="flex gap-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-accent text-accent-on font-headline text-label-lg">3</span>
+              <div><h3 class="text-headline-sm !text-white">{{ quote.step3_title }}</h3><p class="text-body-md text-white/70">{{ quote.step3_text }}</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <form id="form-devis" data-formulaire="devis" data-reveal class="lg:col-span-7 card !shadow-lift text-ink p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-5 self-start" novalidate>
+          <div class="sm:col-span-2">
+            <h3 class="text-headline-md">{{ quote.form_title }}</h3>
+            <p class="text-body-sm text-ink-variant mt-1">{{ form.required }}</p>
+          </div>
+          <div>
+            <label for="d-nom" class="field-label">{{ form.name }}</label>
+            <input id="d-nom" name="nom" type="text" required maxlength="100" autocomplete="name" class="field">
+          </div>
+          <div>
+            <label for="d-societe" class="field-label">{{ form.company_req }}</label>
+            <input id="d-societe" name="societe" type="text" required maxlength="120" autocomplete="organization" class="field">
+          </div>
+          <div>
+            <label for="d-email" class="field-label">{{ form.email }}</label>
+            <input id="d-email" name="email" type="email" required maxlength="150" autocomplete="email" class="field">
+          </div>
+          <div>
+            <label for="d-tel" class="field-label">{{ form.phone_req }}</label>
+            <input id="d-tel" name="telephone" type="tel" required maxlength="40" autocomplete="tel" class="field">
+          </div>
+          <div>
+            <label for="d-prestation" class="field-label">{{ form.service }}</label>
+            <select id="d-prestation" name="prestation" required class="field">
+              <option value="">{{ form.choose }}</option>
+              <option value="location">{{ form.opt_location }}</option>
+              <option value="fourniture">{{ form.opt_fourniture }}</option>
+              <option value="personnel">{{ form.opt_personnel }}</option>
+              <option value="genie-civil">{{ form.opt_genie_civil }}</option>
+              <option value="autre">{{ form.opt_autre }}</option>
+            </select>
+          </div>
+          <div>
+            <label for="d-delai" class="field-label">{{ form.deadline }}</label>
+            <select id="d-delai" name="delai" class="field">
+              <option value="">{{ form.choose }}</option>
+              <option value="urgent">{{ form.deadline_urgent }}</option>
+              <option value="semaine">{{ form.deadline_week }}</option>
+              <option value="mois">{{ form.deadline_month }}</option>
+              <option value="aucun">{{ form.deadline_none }}</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="d-lieu" class="field-label">{{ form.place }}</label>
+            <input id="d-lieu" name="lieu" type="text" maxlength="150" class="field" placeholder="{{ form.place_ph }}">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="d-message" class="field-label">{{ form.need }}</label>
+            <textarea id="d-message" name="message" rows="5" required minlength="10" maxlength="5000" class="field" placeholder="{{ form.need_ph }}"></textarea>
+          </div>
+          <!-- Champ piège anti-spam : invisible pour les humains, rempli par les robots -->
+          <div class="hidden" aria-hidden="true">
+            <label for="d-site">{{ form.honeypot }}</label>
+            <input id="d-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="formulaire" value="devis">
+          <input type="hidden" name="lang" value="{{ lang }}">
+          <p data-status class="sm:col-span-2 text-body-sm empty:hidden" role="status" aria-live="polite"></p>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn-accent">
+              <span data-label>{{ form.submit_quote }}</span>
+              <span class="material-symbols-outlined move" aria-hidden="true">send</span>
+            </button>
+            <span class="text-body-sm text-ink-variant">{{ form.auto_reply }}</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT (formulaire 2 → e-mail automatique) ============ -->
     <section id="contact" class="section">
       <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div class="lg:col-span-5 flex flex-col gap-6">
@@ -427,56 +522,48 @@
           </ul>
         </div>
 
-        <form id="contact-form" data-reveal class="lg:col-span-7 card !shadow-lift p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-5 self-start" novalidate>
+        <form id="form-contact" data-formulaire="contact" data-reveal class="lg:col-span-7 card !shadow-lift p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-5 self-start" novalidate>
           <div class="sm:col-span-2">
-            <h3 class="text-headline-md">{{ form.title }}</h3>
+            <h3 class="text-headline-md">{{ contact.form_title }}</h3>
             <p class="text-body-sm text-ink-variant mt-1">{{ form.required }}</p>
           </div>
           <div>
-            <label for="f-nom" class="field-label">{{ form.name }}</label>
-            <input id="f-nom" name="nom" type="text" required autocomplete="name" class="field">
+            <label for="c-nom" class="field-label">{{ form.name }}</label>
+            <input id="c-nom" name="nom" type="text" required maxlength="100" autocomplete="name" class="field">
           </div>
           <div>
-            <label for="f-societe" class="field-label">{{ form.company }}</label>
-            <input id="f-societe" name="societe" type="text" autocomplete="organization" class="field">
+            <label for="c-societe" class="field-label">{{ form.company }}</label>
+            <input id="c-societe" name="societe" type="text" maxlength="120" autocomplete="organization" class="field">
           </div>
           <div>
-            <label for="f-email" class="field-label">{{ form.email }}</label>
-            <input id="f-email" name="email" type="email" required autocomplete="email" class="field">
+            <label for="c-email" class="field-label">{{ form.email }}</label>
+            <input id="c-email" name="email" type="email" required maxlength="150" autocomplete="email" class="field">
           </div>
           <div>
-            <label for="f-tel" class="field-label">{{ contact.phone }}</label>
-            <input id="f-tel" name="telephone" type="tel" autocomplete="tel" class="field">
+            <label for="c-tel" class="field-label">{{ contact.phone }}</label>
+            <input id="c-tel" name="telephone" type="tel" maxlength="40" autocomplete="tel" class="field">
           </div>
           <div class="sm:col-span-2">
-            <label for="f-objet" class="field-label">{{ form.subject }}</label>
-            <select id="f-objet" name="objet" required class="field">
-              <option value="">{{ form.choose }}</option>
-              <option value="devis">{{ form.opt_devis }}</option>
-              <option value="location">{{ form.opt_location }}</option>
-              <option value="fourniture">{{ form.opt_fourniture }}</option>
-              <option value="personnel">{{ form.opt_personnel }}</option>
-              <option value="genie-civil">{{ form.opt_genie_civil }}</option>
-              <option value="autre">{{ form.opt_autre }}</option>
-            </select>
+            <label for="c-sujet" class="field-label">{{ form.topic }}</label>
+            <input id="c-sujet" name="sujet" type="text" required maxlength="120" class="field">
           </div>
           <div class="sm:col-span-2">
-            <label for="f-message" class="field-label">{{ form.message }}</label>
-            <textarea id="f-message" name="message" rows="5" required class="field" placeholder="{{ form.placeholder }}"></textarea>
+            <label for="c-message" class="field-label">{{ form.message }}</label>
+            <textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="5000" class="field"></textarea>
           </div>
-          <!-- Champ piège anti-spam : invisible pour les humains, rempli par les robots -->
           <div class="hidden" aria-hidden="true">
-            <label for="f-site">{{ form.honeypot }}</label>
-            <input type="hidden" name="lang" value="{{ lang }}">
-            <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+            <label for="c-site">{{ form.honeypot }}</label>
+            <input id="c-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <p id="form-status" class="sm:col-span-2 text-body-sm empty:hidden" role="status" aria-live="polite"></p>
+          <input type="hidden" name="formulaire" value="contact">
+          <input type="hidden" name="lang" value="{{ lang }}">
+          <p data-status class="sm:col-span-2 text-body-sm empty:hidden" role="status" aria-live="polite"></p>
           <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
             <button type="submit" class="btn-primary">
-              {{ form.submit }}
+              <span data-label>{{ form.submit_contact }}</span>
               <span class="material-symbols-outlined move" aria-hidden="true">send</span>
             </button>
-            <span class="text-body-sm text-ink-variant">{{ form.reply }}</span>
+            <span class="text-body-sm text-ink-variant">{{ form.auto_reply }}</span>
           </div>
         </form>
       </div>
@@ -500,6 +587,7 @@
         <a href="#frac-iron" class="text-white/75 hover:text-white">Frac Treating Iron</a>
         <a href="#partenaire" class="text-white/75 hover:text-white">{{ nav.partner }}</a>
         <a href="#galerie" class="text-white/75 hover:text-white">{{ nav.gallery }}</a>
+        <a href="#devis" class="text-white/75 hover:text-white">{{ nav.quote }}</a>
       </nav>
       <div class="md:col-span-4 flex flex-col gap-2.5 text-body-md">
         <span class="font-headline text-label-md uppercase tracking-[0.14em] text-accent mb-1">Contact</span>

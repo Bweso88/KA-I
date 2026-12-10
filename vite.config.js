@@ -9,6 +9,8 @@ const base = process.env.BASE_PATH || './';
 
 export default defineConfig({
   base,
+  // En démo (GitHub Pages, sans PHP), les formulaires affichent un message au lieu d'envoyer.
+  define: { 'import.meta.env.VITE_PREVIEW': JSON.stringify(Boolean(process.env.PREVIEW)) },
   plugins: [
     i18n({ base }), // génère / (français) et /en/ (anglais) à partir de src/page.html
     {

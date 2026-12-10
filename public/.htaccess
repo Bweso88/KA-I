@@ -1,0 +1,4 @@
+# Fichier de configuration (mot de passe SMTP) : jamais accessible depuis le navigateur.
+<FilesMatch "^config(\.exemple)?\.php$">
+  Require all denied
+</FilesMatch>

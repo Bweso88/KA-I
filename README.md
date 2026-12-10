@@ -80,9 +80,19 @@ design/stitch/          export Stitch d'origine (référence)
 
 ## À savoir
 
-- **Formulaire de contact** (`public/contact.php`) : validation côté serveur, champ piège anti-robots,
-  limite d'un envoi / 30 s par visiteur, protection contre l'injection d'en-têtes. Envoi via `mail()` vers
-  `contact@ka-icongo.com`. Créer l'adresse `no-reply@ka-icongo.com` chez l'hébergeur (expéditeur), ou passer à
-  PHPMailer + SMTP si les e-mails arrivent en spam.
+- **Formulaires automatiques** : « Demande de devis » (section `#devis`) et « Écrivez-nous » (section `#contact`).
+  Les deux envoient en AJAX vers `public/contact.php`, qui :
+  1. envoie un e-mail à `contact@ka-icongo.com` (bouton « Répondre » = adresse du client), avec une référence
+     (`DEV-…` pour un devis, `MSG-…` pour un message) ;
+  2. envoie un **accusé de réception** automatique au client, dans sa langue (texte fixe, anti-spam).
+  Protections : champ piège anti-robots, 30 s entre deux envois, 6 envois / heure / IP, échappement HTML,
+  pas d'injection d'en-têtes.
+- **Mise en service de l'envoi (une seule fois, sur IONOS)** :
+  1. Dans IONOS > E-mail, vérifier que la boîte `contact@ka-icongo.com` existe et noter son mot de passe.
+  2. Copier `config.exemple.php` en `config.php`, y mettre ce mot de passe, et l'envoyer sur le serveur à côté
+     de `contact.php`. Ce fichier n'est jamais dans Git, et `.htaccess` en bloque l'accès depuis le navigateur.
+  3. Sans `config.php`, l'envoi passe par `mail()` de PHP : ça marche, mais les e-mails risquent davantage les indésirables.
+- **Version de démonstration (GitHub Pages)** : pas de PHP, donc pas d'envoi ; le formulaire affiche un message l'expliquant.
+- PHPMailer 6 est inclus dans `public/lib/PHPMailer/` (pas besoin de Composer sur le serveur).
 - **Partenaire** : le lien pointe vers le site de Xi'an Hondin Energy Technology, https://www.hondinchina.com/
   (dans `src/page.html`).

@@ -150,49 +150,50 @@ lb.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') show(current + 1);
 });
 
-/* ---------- Formulaire de contact ----------
- * Envoi vers public/contact.php (PHP). Si le script n'est pas disponible
- * (ex. serveur de dev Vite sans PHP), repli sur un e-mail pré-rempli (mailto).
+/* ---------- Formulaires « Demande de devis » et « Contact » ----------
+ * Les deux formulaires sont envoyés en AJAX à public/contact.php, qui expédie
+ * automatiquement un e-mail à contact@ka-icongo.com (+ accusé de réception au visiteur).
  */
-const form = $('#contact-form');
-const status = $('#form-status');
-const setStatus = (msg, ok) => {
-  status.textContent = msg;
-  status.className = `sm:col-span-2 text-body-sm rounded-md px-4 py-3 ${ok ? 'bg-success/10 text-success' : 'bg-[#BA1A1A]/10 text-[#BA1A1A]'}`;
-};
-const mailtoFallback = (d) => {
-  const objet = $('#f-objet').selectedOptions[0]?.text || d.objet;
-  const sep = lang === 'fr' ? ' : ' : ': ';
-  const subject = `${t.mailto.subject} ${objet} — ${d.societe || d.nom}`;
-  const body = [
-    `${t.mailto.name}${sep}${d.nom}`, `${t.mailto.company}${sep}${d.societe || '-'}`,
-    `${t.contact.email}${sep}${d.email}`, `${t.contact.phone}${sep}${d.telephone || '-'}`, '', d.message,
-  ].join('\n');
-  window.location.href = `mailto:contact@ka-icongo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  setStatus(t.ui.mailto_opened, true);
-};
+const endpoint = `${siteRoot}contact.php`;
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    setStatus(t.ui.form_incomplete, false);
-    return;
-  }
-  const data = new FormData(form);
+$$('form[data-formulaire]').forEach((form) => {
+  const status = $('[data-status]', form);
   const button = $('button[type="submit"]', form);
-  button.disabled = true;
-  try {
-    const res = await fetch(`${siteRoot}contact.php`, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-    const json = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
-    if (!json) throw new Error('PHP indisponible');
-    setStatus(json.message, json.ok);
-    if (json.ok) form.reset();
-  } catch {
-    mailtoFallback(Object.fromEntries(data));
-  } finally {
-    button.disabled = false;
-  }
+  const label = $('[data-label]', button);
+  const labelText = label.textContent;
+
+  const setStatus = (msg, ok) => {
+    status.textContent = msg;
+    status.className = `sm:col-span-2 text-body-sm rounded-md px-4 py-3 ${ok ? 'bg-success/10 text-success' : 'bg-[#BA1A1A]/10 text-[#BA1A1A]'}`;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      setStatus(t.ui.form_incomplete, false);
+      return;
+    }
+    // Version de démonstration (GitHub Pages) : pas de PHP, donc pas d'envoi possible.
+    if (import.meta.env.VITE_PREVIEW) {
+      setStatus(t.ui.preview, false);
+      return;
+    }
+    button.disabled = true;
+    label.textContent = t.ui.sending;
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const json = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
+      if (!json) throw new Error('Réponse inattendue du serveur');
+      setStatus(json.message, json.ok);
+      if (json.ok) form.reset();
+    } catch {
+      setStatus(t.ui.send_error, false);
+    } finally {
+      button.disabled = false;
+      label.textContent = labelText;
+    }
+  });
 });
 
 $('#year').textContent = new Date().getFullYear();

@@ -1,0 +1,2 @@
+# Code PHP interne : jamais accessible depuis le navigateur.
+Require all denied
